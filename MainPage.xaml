@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LocationTracker.MainPage"
+             Title="Location Tracker"
+             BackgroundColor="#F5F5F5">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10" RowSpacing="10">
+        <!-- Header -->
+        <StackLayout Grid.Row="0" Padding="10" BackgroundColor="#7C3AED" CornerRadius="10">
+            <Label Text="MainView" FontSize="24" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            <Label x:Name="LocationLabel" Text="Location: Not tracked" FontSize="14" TextColor="White" HorizontalOptions="Center"/>
+            <Label x:Name="StatusLabel" Text="Status: Idle" FontSize="12" TextColor="#E0E7FF" HorizontalOptions="Center"/>
+        </StackLayout>
+
+        <!-- Map Area -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <!-- Heat Map View (Left) -->
+            <Frame Grid.Column="0" BorderColor="#7C3AED" CornerRadius="10" HasShadow="True" Padding="0">
+                <Grid BackgroundColor="White" RowDefinitions="Auto,*,Auto">
+                    <Label Grid.Row="0" Text="Heat Map View" FontSize="16" FontAttributes="Bold" Padding="10"/>
+                    <Canvas x:Name="HeatMapCanvas" Grid.Row="1" BackgroundColor="#F0F0F0"/>
+                    <Label Grid.Row="2" Text="Red = Hot zones | Blue = Cold zones" FontSize="10" Padding="10" TextColor="#666666"/>
+                </Grid>
+            </Frame>
+
+            <!-- Data Points View (Right) -->
+            <Frame Grid.Column="1" BorderColor="#06B6D4" CornerRadius="10" HasShadow="True" Padding="0">
+                <Grid BackgroundColor="White" RowDefinitions="Auto,*,Auto">
+                    <Label Grid.Row="0" Text="Data Points" FontSize="16" FontAttributes="Bold" Padding="10"/>
+                    <Canvas x:Name="DataPointsCanvas" Grid.Row="1" BackgroundColor="#F0F0F0"/>
+                    <Label Grid.Row="2" Text="Blue dots = Tracked locations" FontSize="10" Padding="10" TextColor="#666666"/>
+                </Grid>
+            </Frame>
+        </Grid>
+
+        <!-- Controls -->
+        <StackLayout Grid.Row="2" Spacing="10">
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" x:Name="StartButton" Text="Start Tracking" 
+                        BackgroundColor="#10B981" TextColor="White" 
+                        Clicked="OnStartTrackingClicked" CornerRadius="10" Padding="15"/>
+                <Button Grid.Column="1" x:Name="StopButton" Text="Stop Tracking" 
+                        BackgroundColor="#EF4444" TextColor="White" 
+                        Clicked="OnStopTrackingClicked" CornerRadius="10" Padding="15" IsEnabled="False"/>
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Grid.Column="0" x:Name="RefreshButton" Text="Refresh View" 
+                        BackgroundColor="#3B82F6" TextColor="White" 
+                        Clicked="OnRefreshViewClicked" CornerRadius="10" Padding="15"/>
+                <Button Grid.Column="1" x:Name="ClearButton" Text="Clear Data" 
+                        BackgroundColor="#F97316" TextColor="White" 
+                        Clicked="OnClearDataClicked" CornerRadius="10" Padding="15"/>
+            </Grid>
+            <Label x:Name="DataCountLabel" Text="Total points: 0" FontSize="12" HorizontalOptions="Center" TextColor="#666666"/>
+        </StackLayout>
+    </Grid>
+</ContentPage>
